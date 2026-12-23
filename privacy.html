@@ -27,6 +27,7 @@
       <li><strong>Contact details you choose to add:</strong> WhatsApp phone number, Telegram username, Instagram username.</li>
       <li><strong>Matches:</strong> matches you create (sport, format, date and time, court, price per person, wanted level range) and your requests to join other players' matches (your name, level and the request status: pending, accepted, declined or withdrawn).</li>
       <li><strong>Friends:</strong> your friends and friend requests (the names of both players, who sent the request and its status).</li>
+      <li><strong>Notifications (if you allow them):</strong> an identifier of your app installation and the push token from Apple, so we can send notifications about matches and friend requests to your device.</li>
       <li><strong>Safety data:</strong> the list of players you block, and reports you submit (who reported whom, the reason and the time). Blocking a player also sends us a report so we can review their profile.</li>
     </ul>
   </div>
@@ -49,18 +50,20 @@
     <li>To show your published profile to other players so they can contact you to arrange a game.</li>
     <li>To let you create matches, request to join matches and accept or decline players.</li>
     <li>To let you add other players as friends.</li>
+    <li>To notify you about match and friend requests, if you allow it. You can turn this off in Settings at any time.</li>
     <li>To keep the community safe: hiding players you block and reviewing reports.</li>
   </ul>
   <p>Legal bases (GDPR): performance of our service (account and profile), your consent (publishing your profile and contact details — you can withdraw it by hiding your profile), and legitimate interest (safety and moderation).</p>
 
   <h2>Where data is stored</h2>
-  <p>Data is stored with Google Firebase (Firebase Authentication and Cloud Firestore), operated by Google. Google may process data outside the European Union under the European Commission's Standard Contractual Clauses. We do not sell or share your data with anyone else.</p>
+  <p>Data is stored with Google Firebase (Firebase Authentication, Cloud Firestore, Cloud Functions and Cloud Messaging), operated by Google. Notifications are delivered through Apple. Google may process data outside the European Union under the European Commission's Standard Contractual Clauses. We do not sell or share your data with anyone else.</p>
 
   <h2>How long we keep it</h2>
   <ul>
     <li>Your account and profile are kept until you delete your account.</li>
     <li>Friends and friend requests are kept until one of the players removes them or deletes their account. A declined request is kept so it cannot be sent again.</li>
     <li>Matches and their requests are deleted after the match: usually one day after its start time, the next time the creator opens the app.</li>
+    <li>The notification identifier is removed when you turn notifications off, sign out or delete your account.</li>
     <li>Reports are kept for up to 12 months to handle repeated abuse, then deleted.</li>
   </ul>
 
