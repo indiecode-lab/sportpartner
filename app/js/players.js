@@ -1,7 +1,7 @@
 // Players: the list, a player's page, reporting and blocking.
 import { t } from "./i18n.js";
 import {
-  REPORT_REASONS, availabilitySummary, discoverProfile, districtSummary, languageName, matchesFilter,
+  REPORT_REASONS, availabilitySummary, discoverProfile, districtSummary, formatLabel, languageName, matchesFilter,
   playerReasons, plays, rankPlayers, sortedLanguages,
 } from "./model.js";
 import { h, icon, avatar, select, errorText, emptyState, confirmDialog, fadeIn, skeletonCards, toast } from "./ui.js";
@@ -50,7 +50,8 @@ export function playersScreen() {
   ]);
 
   const load = async () => {
-    if (!current.players) list.replaceChildren(...skeletonCards());
+    const isFirst = !current.players;
+    if (isFirst) list.replaceChildren(...skeletonCards());
     try {
       const players = await backend.loadPlayers();
       if (app.session !== current) return;
@@ -58,7 +59,8 @@ export function playersScreen() {
       current.players = players;
       current.playersAt = Date.now();
       rememberProfiles(current, players.map(({ id }) => id), players);
-      if (isSame) return;
+      // Another screen may have loaded them while this one was waiting.
+      if (isSame && !isFirst) return;
       filters.update();
       renderList();
     } catch (error) {
@@ -82,12 +84,14 @@ export function playersScreen() {
 
 function playerCard(player, me) {
   const { sport } = filter;
+  // Only a limit is worth showing: most players play both.
+  const format = sport === "Tennis" && player.tennisFormats?.length === 1 && formatLabel(player);
   return h("a", { class: "card player", href: `#/player/${encodeURIComponent(player.id)}` },
     h("div", { class: "player-head" }, avatar(player),
       h("div", {}, h("h2", {}, `${player.name}, ${player.age}`), sportTag(player, sport))),
     h("p", {}, icon("pin"), districtSummary(player, 3)),
     h("p", {}, icon("clock"), availabilitySummary(player)),
-    reasonTags(playerReasons(player, me, sport)));
+    reasonTags(playerReasons(player, me, sport), format));
 }
 
 // MARK: Player page
@@ -110,7 +114,8 @@ export function playerScreen(uid) {
         h("h1", {}, `${player.name}, ${player.age}`)),
       h("section", { class: "card details" },
         row("racket", t("Sports & levels"), h("div", { class: "chips" },
-          ["Tennis", "Padel"].filter((sport) => plays(player, sport)).map((sport) => sportTag(player, sport)))),
+          ["Tennis", "Padel"].filter((sport) => plays(player, sport)).map((sport) =>
+            sportTag(player, sport, sport === "Tennis" ? formatLabel(player) : "")))),
         row("languages", t("Languages"), player.languages
           && sortedLanguages(player.languages).map(languageName).join(", ")),
         row("pin", t("Preferred districts"), districtSummary(player)),

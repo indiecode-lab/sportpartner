@@ -182,6 +182,7 @@ form .card > h2 + :not(.hint) { margin-top: 12px; }
 .filters { display: grid; gap: 12px; }
 .filter-menus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .filter-menus .select { min-width: 0; }
+.filter-menus .select-button { min-height: 52px; }
 .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; align-items: start; }
 .players > .empty, .players > .loading { grid-column: 1 / -1; }
 .player { display: grid; gap: 10px; height: 100%; align-content: start; color: inherit; text-decoration: none; }
@@ -293,6 +294,7 @@ a.player:hover { border-color: #b4bdb8; box-shadow: 0 6px 20px rgb(20 43 34 / .0
 .reasons { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--primary); font-size: 14px; font-weight: 600; }
 .reasons span { display: inline-flex; align-items: center; gap: 4px; }
 .reasons .icon { width: 15px; height: 15px; }
+.reasons .format { color: var(--muted); }
 
 /* Matches */
 
@@ -300,6 +302,8 @@ a.player:hover { border-color: #b4bdb8; box-shadow: 0 6px 20px rgb(20 43 34 / .0
 .title-actions { display: flex; flex: 1; justify-content: flex-end; gap: 10px; min-width: min(100%, 330px); }
 .title-actions .button { flex: 1 1 auto; gap: 8px; width: auto; min-height: 46px; padding: 8px 14px; }
 @media (min-width: 600px) { .title-actions .button { flex: none; } }
+/* Cards of one row are equally high: the top part takes the extra space. */
+.match { grid-template-rows: 1fr auto; }
 .match-head { display: flex; gap: 16px; }
 .match-head .row-text { align-content: center; }
 .date { display: grid; flex: none; align-content: center; justify-items: center; width: 60px; min-height: 76px; border-radius: 12px; background: var(--soft); color: var(--primary); font-size: 13px; }

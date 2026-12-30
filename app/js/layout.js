@@ -1,7 +1,7 @@
 // The frame of every screen and parts several screens share.
 import { t } from "./i18n.js";
 import {
-  DISTRICTS, contactLinks, districtName, levelLabel, levelOf, levelRangeLabel, levelsFor, formatLabel,
+  DISTRICTS, contactLinks, districtName, levelLabel, levelOf, levelRangeLabel, levelsFor,
 } from "./model.js";
 import { h, icon, avatar, chips, emptyState, select } from "./ui.js";
 import { app, filter, goBack } from "./state.js";
@@ -50,14 +50,13 @@ export const loadError = (title, message, retry) => emptyState("alert", title, m
 
 // MARK: Players
 
-export function sportTag(player, sport) {
-  const format = sport === "Tennis" ? formatLabel(player) : "";
+export function sportTag(player, sport, format = "") {
   return h("span", { class: "tag" },
     `${t(sport)} · ${levelLabel(levelOf(player, sport), sport)}${format ? ` · ${format}` : ""}`);
 }
 
-export const reasonTags = (reasons) => reasons.length > 0
-  && h("div", { class: "reasons" }, reasons.map((reason) => h("span", {}, icon("check"), reason)));
+export const reasonTags = (reasons, format) => (format || reasons.length > 0)
+  && h("div", { class: "reasons" }, format && h("span", { class: "format" }, icon("racket"), format), reasons.map((reason) => h("span", {}, icon("check"), reason)));
 
 // A row with a player; a link when the profile is visible. look: whose
 // avatar to show when it is not the profile's.
