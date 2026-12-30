@@ -4,7 +4,7 @@
 const HU = {
   "New match request": "Új jelentkezés a meccsre",
   "%@ wants to join your match.": "%@ csatlakozna a meccsedhez.",
-  "You're in!": "Bent vagy!",
+  "You're in!": "Benne vagy!",
   "%@ accepted your request to join.": "%@ elfogadta a jelentkezésedet.",
   "Match request declined": "Jelentkezés elutasítva",
   "%@ declined your request to join.": "%@ elutasította a jelentkezésedet.",
