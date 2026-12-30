@@ -256,13 +256,28 @@ function parseURL(text) {
   try { return new URL(text); } catch { return null; }
 }
 
+// value is what the page shows and copies.
 export function contactLinks(player) {
+  const handle = (value = "") => `@${value.trim().replace(/^@+|@+$/g, "")}`;
+  const facebook = facebookURL(player.facebook);
   return [
-    ["WhatsApp", "message", whatsappURL(player.whatsappPhone)],
-    ["Telegram", "send", telegramURL(player.telegramUsername)],
-    ["Instagram", "camera", instagramURL(player.instagramUsername)],
-    ["Facebook", "globe", facebookURL(player.facebook)],
-  ].filter(([, , url]) => url);
+    {
+      title: "WhatsApp", icon: "message", url: whatsappURL(player.whatsappPhone),
+      value: player.whatsappPhone?.trim(), copied: t("WhatsApp number copied"),
+    },
+    {
+      title: "Telegram", icon: "send", url: telegramURL(player.telegramUsername),
+      value: handle(player.telegramUsername), copied: t("Telegram username copied"),
+    },
+    {
+      title: "Instagram", icon: "camera", url: instagramURL(player.instagramUsername),
+      value: handle(player.instagramUsername), copied: t("Instagram username copied"),
+    },
+    {
+      title: "Facebook", icon: "globe", url: facebook,
+      value: facebook?.replace("https://www.", ""), copied: t("Facebook link copied"),
+    },
+  ].filter(({ url }) => url);
 }
 
 // MARK: List of players

@@ -3,7 +3,7 @@ import { t } from "./i18n.js";
 import {
   DISTRICTS, contactLinks, districtName, levelLabel, levelOf, levelRangeLabel, levelsFor,
 } from "./model.js";
-import { h, icon, avatar, chips, emptyState, select } from "./ui.js";
+import { h, icon, avatar, chips, emptyState, errorText, select, toast } from "./ui.js";
 import { app, filter, goBack } from "./state.js";
 
 const SECTIONS = [
@@ -73,10 +73,17 @@ export function playerRow({ id, name, profile, detail, badge, look = profile ?? 
     : h("div", { class: "player-row" }, content);
 }
 
-export const contactButtons = (player) => h("div", { class: "contacts" },
-  contactLinks(player).map(([title, iconName, url], index) => h("a", {
-    class: index ? "button secondary" : "button", href: url, target: "_blank", rel: "noopener noreferrer",
-  }, icon(iconName), title)));
+// Like in the app: the row opens the contact, the button on the right copies it.
+export const contactRows = (player) => h("div", { class: "contacts" },
+  contactLinks(player).map(({ title, icon: iconName, url, value, copied }) => h("div", {},
+    h("a", { href: url, target: "_blank", rel: "noopener noreferrer" },
+      h("span", { class: "icon-tile" }, icon(iconName)),
+      h("span", { class: "row-text" }, h("strong", {}, title, icon("external")), h("small", {}, value))),
+    h("button", {
+      type: "button", "aria-label": t("Copy {name} contact", { name: title }),
+      onclick: () => navigator.clipboard.writeText(value)
+        .then(() => toast(copied), (error) => toast(errorText(error))),
+    }, icon("copy")))));
 
 // MARK: Filters
 

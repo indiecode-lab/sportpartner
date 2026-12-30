@@ -7,7 +7,7 @@ import {
 import { h, icon, avatar, select, errorText, emptyState, confirmDialog, fadeIn, skeletonCards, toast } from "./ui.js";
 import { app, backend, filter, goInstead, rememberProfiles } from "./state.js";
 import {
-  contactButtons, filterBar, loadError, loading, page, reasonTags, resetFilters, sportTag,
+  contactRows, filterBar, loadError, loading, page, reasonTags, resetFilters, sportTag,
 } from "./layout.js";
 import { friendSection } from "./friends.js";
 
@@ -124,7 +124,7 @@ export function playerScreen(uid) {
       h("p", { class: "hint" }, t("Levels are self-reported and not verified.")),
       uid !== current.uid && friendSection(current, player),
       h("h2", {}, t("Get in touch")),
-      contactButtons(player),
+      h("div", { class: "card" }, contactRows(player)),
       uid !== current.uid && h("div", { class: "safety" },
         h("button", { type: "button", class: "link", onclick: () => reportPlayer(current, player) }, t("Report")),
         h("button", { type: "button", class: "link", onclick: () => blockPlayer(current, player) }, t("Block"))),

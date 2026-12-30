@@ -13,7 +13,7 @@ import {
 } from "./ui.js";
 import { app, backend, filter, getProfiles, goInstead, onLeave } from "./state.js";
 import {
-  contactButtons, filterBar, loadError, loading, page, playerRow, reasonTags, resetFilters, updateBadges,
+  contactRows, filterBar, loadError, loading, page, playerRow, reasonTags, resetFilters, updateBadges,
 } from "./layout.js";
 import { offerNotifications } from "./push.js";
 
@@ -213,7 +213,7 @@ function joinSection(current, match, request) {
     accepted: () => h("section", { class: "card stack" },
       h("p", { class: "status" }, icon("check"), t("You're in!")),
       creator && [h("small", {}, t("Write to {name} to agree on the details.", { name: creator.name })),
-        contactButtons(creator)],
+        contactRows(creator)],
       h("button", {
         type: "button", class: "link danger", onclick: () => confirmDialog({
           title: t("Leave this match?"), body: h("p", {}, t("Your spot opens for other players.")),
