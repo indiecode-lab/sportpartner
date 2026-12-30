@@ -125,11 +125,14 @@ export function select(options, value, onChange, label = "", isSearchable = fals
       if (changed) onChange(key);
     },
   }, h("span", {}, title, detail && h("small", {}, detail)), icon("check")));
-  const search = isSearchable && h("input", {
+  const nothing = h("p", { class: "menu-empty", hidden: true }, t("Nothing found"));
+  // A short list is quicker to look through.
+  const search = isSearchable && options.length > 8 && h("input", {
     type: "search", class: "menu-search", placeholder: t("Search"), "aria-label": t("Search"), autocomplete: "off",
     oninput: () => {
       const query = fold(search.value.trim());
       items.forEach((item) => { item.hidden = !fold(item.textContent).includes(query); });
+      nothing.hidden = items.some((item) => !item.hidden);
     },
   });
   const menu = h("div", {
@@ -143,6 +146,7 @@ export function select(options, value, onChange, label = "", isSearchable = fals
         if (search) {
           search.value = "";
           items.forEach((item) => { item.hidden = false; });
+          nothing.hidden = true;
         }
         // On phones the keyboard would cover the list.
         (search && !isPhone.matches ? search : current).focus({ preventScroll: true });
@@ -171,7 +175,7 @@ export function select(options, value, onChange, label = "", isSearchable = fals
       event.preventDefault();
       shown[next].focus();
     },
-  }, search, items);
+  }, search, items, nothing);
   button.popoverTargetElement = menu;
 
   const closeOnScroll = () => { if (!isPhone.matches) menu.hidePopover(); };

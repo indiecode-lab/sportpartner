@@ -116,6 +116,7 @@ input::placeholder { color: #636a75; }
 .menu button > span { display: grid; min-width: 0; }
 .menu .menu-search { position: sticky; top: 0; z-index: 1; margin-bottom: 6px; border-color: var(--border); background: var(--surface); }
 .menu button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.menu-empty { padding: 10px 12px; color: var(--muted); }
 .menu button:hover, .menu button:focus-visible { background: var(--soft); outline: 0; }
 .menu button .icon { width: 18px; height: 18px; visibility: hidden; }
 .menu button[aria-selected="true"] { color: var(--primary); font-weight: 600; }
@@ -311,10 +312,10 @@ a.player:hover { border-color: #b4bdb8; box-shadow: 0 6px 20px rgb(20 43 34 / .0
 /* Cards of one row are equally high: the top part takes the extra space. */
 .match { grid-template-rows: 1fr auto; }
 .match-head { display: flex; gap: 16px; }
-.match-head .row-text { align-content: center; }
+.match-head .row-text { align-content: center; row-gap: 3px; }
 .date { display: grid; flex: none; align-content: center; justify-items: center; width: 60px; min-height: 76px; border-radius: 12px; background: var(--soft); color: var(--primary); font-size: 13px; }
 .date strong { font-size: 22px; line-height: 1.2; }
-.match-foot { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.match-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 12px; border-top: 1px solid var(--border); }
 .match-foot .tag { margin-left: auto; }
 .avatar.small { width: 32px; height: 32px; font-size: 12px; }
 .avatar.small .icon { width: 17px; height: 17px; }

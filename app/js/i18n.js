@@ -291,6 +291,7 @@ const HU = {
   "Requests": "Kérések",
   "Requests ({count})": "Jelentkezések ({count})",
   "Same court": "Közös pálya",
+  "Nothing found": "Nincs találat",
   "Search": "Keresés",
   "Sections": "Menü",
   "Sent": "Elküldött",

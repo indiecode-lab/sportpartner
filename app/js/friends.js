@@ -1,7 +1,7 @@
 // Friends: the list and the button on a player's page. Relations are the
 // same as FriendRelation in the app.
 import { t } from "./i18n.js";
-import { districtSummary } from "./model.js";
+import { sportsSummary } from "./model.js";
 import { h, icon, actionButton, confirmDialog, emptyState, errorText, skeletonCards, toast } from "./ui.js";
 import { app, backend, getProfiles, onLeave } from "./state.js";
 import { loadError, page, playerRow, updateBadges } from "./layout.js";
@@ -120,7 +120,7 @@ export function friendsScreen() {
           const profile = current.profiles.get(entry.id);
           return h("div", { class: relation === "received" ? "list-item stack" : "list-item" },
             playerRow({
-              ...entry, profile, detail: profile ? districtSummary(profile, 3) : t("Profile is hidden"),
+              ...entry, profile, detail: profile ? sportsSummary(profile) : t("Profile is hidden"),
             }), action(entry));
         })));
     };

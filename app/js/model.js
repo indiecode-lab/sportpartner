@@ -336,6 +336,10 @@ export function playerReasons(player, me, sport) {
 
 export const levelLabel = (level, sport) => sport === "Tennis" ? `NTRP ${level}` : t(level);
 
+// "Tennis NTRP 4.0, Padel Beginner"
+export const sportsSummary = (player) => ["Tennis", "Padel"].filter((sport) => plays(player, sport))
+  .map((sport) => `${t(sport)} ${levelLabel(levelOf(player, sport), sport)}`).join(", ");
+
 export function levelRangeLabel(level, sport) {
   if (sport !== "Tennis") return t(level);
   const index = TENNIS_LEVELS.indexOf(level);

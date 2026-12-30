@@ -282,6 +282,7 @@ export default {
   "Requests": "Запросы",
   "Requests ({count})": "Заявки ({count})",
   "Same court": "Общий корт",
+  "Nothing found": "Ничего не найдено",
   "Search": "Поиск",
   "Sections": "Разделы",
   "Sent": "Отправленные",

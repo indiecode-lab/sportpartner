@@ -282,6 +282,7 @@ export default {
   "Requests": "Запити",
   "Requests ({count})": "Заявки ({count})",
   "Same court": "Спільний корт",
+  "Nothing found": "Нічого не знайдено",
   "Search": "Пошук",
   "Sections": "Розділи",
   "Sent": "Надіслані",

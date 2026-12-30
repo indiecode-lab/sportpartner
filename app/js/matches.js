@@ -78,7 +78,7 @@ export function matchesScreen() {
 }
 
 function matchCard(match, creator) {
-  const price = priceText(match);
+  const details = [match.districtID && districtName(match.districtID), priceText(match)].filter(Boolean);
   return h("a", { class: "card player match", href: `#/match/${match.id}` },
     h("div", { class: "match-head" },
       h("div", { class: "date", "aria-hidden": "true" },
@@ -86,9 +86,9 @@ function matchCard(match, creator) {
         h("span", {}, monthText(match.startAt))),
       h("div", { class: "row-text" },
         h("h2", {}, timeRange(match)),
-        h("span", {}, placeText(match)),
+        h("span", {}, match.courtName),
         h("small", {}, `${formatName(match.format)} · ${levelRange(match)}`),
-        price && h("small", {}, price))),
+        details.length > 0 && h("small", {}, details.join(" · ")))),
     h("div", { class: "match-foot" }, avatar(creator ?? { name: match.creatorName }, "small"),
       h("span", {}, creator?.name ?? match.creatorName), h("span", { class: "tag" }, spotsText(match))));
 }

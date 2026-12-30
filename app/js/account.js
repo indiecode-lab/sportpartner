@@ -2,7 +2,7 @@
 import { t } from "./i18n.js";
 import { siteURL } from "./config.js";
 import {
-  discoverProfile, districtSummary, encodeProfile, levelLabel, levelOf, missingRequirements, plays, sharedFields,
+  discoverProfile, districtSummary, encodeProfile, missingRequirements, sharedFields, sportsSummary,
 } from "./model.js";
 import {
   h, icon, avatar, field, actionButton, errorBox, showError, errorText, emptyState, confirmDialog, toast,
@@ -80,8 +80,6 @@ export function accountScreen() {
   const current = app.session;
   const { profile } = current;
   const box = errorBox();
-  const sports = ["Tennis", "Padel"].filter((sport) => plays(profile, sport))
-    .map((sport) => `${t(sport)} ${levelLabel(levelOf(profile, sport), sport)}`).join(", ");
 
   const toggle = h("input", {
     type: "checkbox", role: "switch", checked: profile.isDiscoverable,
@@ -126,7 +124,7 @@ export function accountScreen() {
   return page(null, h("div", { class: "column stack" }, h("h1", {}, t("My profile")),
     h("section", { class: "card stack" }, h("div", { class: "player-head" }, avatar(profile),
       h("div", {}, h("h2", {}, profile.name || t("Your first name")),
-        h("p", {}, [sports, districtSummary(profile, 3)].filter(Boolean).join(" · ")),
+        h("p", {}, [sportsSummary(profile), districtSummary(profile, 3)].filter(Boolean).join(" · ")),
         h("small", {}, current.user.email))),
       h("a", { class: "button secondary", href: "#/edit" }, icon("edit"), t("Edit profile")),
       h("a", { class: "link", href: `#/player/${current.uid}`, hidden: !profile.name }, t("How players see me"))),
