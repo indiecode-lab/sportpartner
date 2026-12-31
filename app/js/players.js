@@ -113,7 +113,8 @@ export function playerScreen(uid) {
 
     content.replaceChildren(...[
       h("section", { class: "card profile-head" }, avatar(player, "large"),
-        h("h1", {}, `${player.name}, ${player.age}`)),
+        h("h1", {}, `${player.name}, ${player.age}`),
+        uid !== current.uid && friendSection(current, player)),
       h("section", { class: "card details" },
         row("racket", t("Sports & levels"), h("div", { class: "chips" },
           ["Tennis", "Padel"].filter((sport) => plays(player, sport)).map((sport) =>
@@ -124,7 +125,6 @@ export function playerScreen(uid) {
         row("court", t("Preferred courts"), player.preferredCourts.join(", ")),
         row("clock", t("Availability"), availabilitySummary(player))),
       h("p", { class: "hint" }, t("Levels are self-reported and not verified.")),
-      uid !== current.uid && friendSection(current, player),
       h("h2", {}, t("Get in touch")),
       h("div", { class: "card" }, contactRows(player)),
       uid !== current.uid && h("div", { class: "safety" },

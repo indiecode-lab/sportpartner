@@ -298,7 +298,10 @@ a.player:hover { border-color: #b4bdb8; box-shadow: 0 6px 20px rgb(20 43 34 / .0
 .muted { color: var(--muted); }
 .status { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
 .card > .status, .card > div > .status { justify-content: flex-start; }
+.friend-section { width: 100%; max-width: 360px; }
 .friend-section:empty { display: none; }
+.friend-section .status:not(.muted) { color: var(--primary); }
+.profile-head .friend-section .status { justify-content: center; }
 .reasons { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--primary); font-size: 14px; font-weight: 600; }
 .reasons span { display: inline-flex; align-items: center; gap: 4px; }
 .reasons .icon { width: 15px; height: 15px; }

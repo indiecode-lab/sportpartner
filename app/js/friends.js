@@ -93,7 +93,7 @@ export function friendSection(current, player) {
       sent: () => h("button", {
         type: "button", class: "button secondary", onclick: () => cancelRequest(current, player.id),
       }, icon("clock"), t("Request sent")),
-      received: () => h("section", { class: "card stack" },
+      received: () => h("div", { class: "stack" },
         h("p", {}, t("{name} wants to add you as a friend", { name: player.name })),
         answerButtons(current, player)),
       friends: () => h("p", { class: "status" }, icon("check"), t("Friends")),
