@@ -184,6 +184,7 @@ form .card > h2 + :not(.hint) { margin-top: 12px; }
 .filter-menus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .filter-menus .select { min-width: 0; }
 .filter-menus .select-button { min-height: 52px; }
+.result-count { color: var(--muted); font-size: 15px; }
 .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; align-items: start; }
 .players > .empty, .players > .loading { grid-column: 1 / -1; }
 .player { display: grid; gap: 10px; height: 100%; align-content: start; color: inherit; text-decoration: none; }

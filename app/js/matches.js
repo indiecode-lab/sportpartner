@@ -13,7 +13,7 @@ import {
 } from "./ui.js";
 import { app, backend, filter, getProfiles, goInstead, onLeave } from "./state.js";
 import {
-  contactRows, filterBar, loadError, loading, page, playerRow, reasonTags, resetFilters, updateBadges,
+  contactRows, filterBar, loadError, loading, page, playerRow, reasonTags, resetFilters, resultCount, updateBadges,
 } from "./layout.js";
 import { offerNotifications } from "./push.js";
 
@@ -28,12 +28,14 @@ const publishedMe = (current) =>
 export function matchesScreen() {
   const current = app.session;
   const list = h("section", { class: "players", "aria-label": t("Matches") });
+  const total = resultCount("matches");
   let matches = null;
 
   const renderList = () => {
     if (!matches) return;
     const visible = matches.filter((match) => isOpen(match) && match.creatorUID !== current.uid
       && !(match.creatorUID in current.blocked) && allowsMatch(match, filter));
+    total.show(visible.length);
     if (visible.length) {
       list.replaceChildren(...visible.map((match) => matchCard(match, current.profiles.get(match.creatorUID))));
     } else {
@@ -51,6 +53,7 @@ export function matchesScreen() {
   const load = async () => {
     const { sport } = filter;
     matches = null;
+    total.show(0);
     list.replaceChildren(...skeletonCards());
     try {
       const loaded = await backend.loadOpenMatches(sport);
@@ -74,7 +77,7 @@ export function matchesScreen() {
         h("a", { class: "button secondary", href: "#/my-matches" }, t("My matches"),
           h("b", { "data-badge": "matches", hidden: true })),
         h("a", { class: "button", href: "#/matches/new" }, icon("plus"), t("Create match")))),
-    filters.element, list);
+    filters.element, total.element, list);
 }
 
 function matchCard(match, creator) {

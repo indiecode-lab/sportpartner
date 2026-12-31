@@ -7,7 +7,7 @@ import {
 import { h, icon, avatar, select, errorText, emptyState, confirmDialog, fadeIn, skeletonCards, toast } from "./ui.js";
 import { app, backend, filter, goInstead, rememberProfiles } from "./state.js";
 import {
-  contactRows, filterBar, loadError, loading, page, reasonTags, resetFilters, sportTag,
+  contactRows, filterBar, loadError, loading, page, reasonTags, resetFilters, resultCount, sportTag,
 } from "./layout.js";
 import { friendSection } from "./friends.js";
 
@@ -16,11 +16,13 @@ const MAX_AGE = 60_000;
 export function playersScreen() {
   const current = app.session;
   const list = h("section", { class: "players", "aria-label": t("Players") });
+  const total = resultCount("players");
 
   const renderList = () => {
     if (!current.players) return;
     const visible = current.players.filter((player) =>
       player.id !== current.uid && !(player.id in current.blocked) && matchesFilter(player, filter));
+    total.show(visible.length);
     if (visible.length) {
       list.replaceChildren(...rankPlayers(visible, filter.sport, current.profile)
         .map((player) => playerCard(player, current.profile)));
@@ -79,7 +81,7 @@ export function playersScreen() {
       h("span", { class: "row-text" }, h("strong", {}, t("Your profile is hidden")),
         h("small", {}, t("Publish your profile so players can find you"))),
       icon("chevron")),
-    filters.element, list);
+    filters.element, total.element, list);
 }
 
 function playerCard(player, me) {

@@ -383,6 +383,26 @@ export function t(key, values = {}) {
   return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
 }
 
+// Forms for Intl.PluralRules; "other" also covers the forms not listed.
+const COUNTS = {
+  en: { players: { one: "player", other: "players" }, matches: { one: "open match", other: "open matches" } },
+  hu: { players: { other: "játékos" }, matches: { other: "nyitott meccs" } },
+  ru: {
+    players: { one: "игрок", few: "игрока", other: "игроков" },
+    matches: { one: "открытый матч", few: "открытых матча", other: "открытых матчей" },
+  },
+  uk: {
+    players: { one: "гравець", few: "гравці", other: "гравців" },
+    matches: { one: "відкритий матч", few: "відкриті матчі", other: "відкритих матчів" },
+  },
+};
+
+// "11 players"
+export function countText(kind, count) {
+  const forms = COUNTS[current][kind];
+  return `${count} ${forms[new Intl.PluralRules(current).select(count)] ?? forms.other}`;
+}
+
 // Stored values that are not readable texts.
 const EN = {
   spam: "Spam",

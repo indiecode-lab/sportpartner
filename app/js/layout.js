@@ -1,5 +1,5 @@
 // The frame of every screen and parts several screens share.
-import { t } from "./i18n.js";
+import { countText, t } from "./i18n.js";
 import {
   DISTRICTS, contactLinks, districtName, levelLabel, levelOf, levelRangeLabel, levelsFor,
 } from "./model.js";
@@ -108,6 +108,16 @@ export function filterBar(onChange, extraMenus = () => []) {
     menus);
   update();
   return { element, update };
+}
+
+// "11 players" above a list; hidden while there is nothing to count.
+export function resultCount(kind) {
+  const element = h("p", { class: "result-count", role: "status", hidden: true });
+  const show = (count) => {
+    element.hidden = !count;
+    element.textContent = count ? countText(kind, count) : "";
+  };
+  return { element, show };
 }
 
 export const resetFilters = (action) => h("button", {
